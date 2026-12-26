@@ -1,0 +1,435 @@
+{
+  "n_rows": 14993,
+  "cv_scheme": "5-fold StratifiedGroupKFold(RescuerID) \u2014 strict fold-internal preprocessing",
+  "browser_production_model": "Browser Monotone HGB v2 (75 trees per horizon, strict monotonicity, 0 server cost)",
+  "model_comparison_100d": [
+    {
+      "model": "Naive Base-Rate",
+      "roc_auc": 0.4995,
+      "roc_auc_95ci": [
+        0.4906,
+        0.5099
+      ],
+      "pr_auc": 0.2797,
+      "brier": 0.2016,
+      "log_loss": 0.5929,
+      "ece": 0.0
+    },
+    {
+      "model": "Edge LR v2 (Leak-Free, Linear Baseline)",
+      "roc_auc": 0.7449,
+      "roc_auc_95ci": [
+        0.7362,
+        0.7523
+      ],
+      "pr_auc": 0.5322,
+      "brier": 0.1701,
+      "log_loss": 0.5142,
+      "ece": 0.0079
+    },
+    {
+      "model": "Browser Monotone HGB v2 (75 Trees in JS, Leak-Free)",
+      "roc_auc": 0.7498,
+      "roc_auc_95ci": [
+        0.7421,
+        0.7577
+      ],
+      "pr_auc": 0.536,
+      "brier": 0.1687,
+      "log_loss": 0.5108,
+      "ece": 0.0115
+    },
+    {
+      "model": "Full Survival Blend v2 (Browser HGB + Text-SVD HGB, Leak-Free)",
+      "roc_auc": 0.7556,
+      "roc_auc_95ci": [
+        0.7482,
+        0.7638
+      ],
+      "pr_auc": 0.545,
+      "brier": 0.1672,
+      "log_loss": 0.5067,
+      "ece": 0.0114
+    },
+    {
+      "model": "[ABLATION \u2014 LEAKY] HGB + Total Rescuer Listings",
+      "roc_auc": 0.7662,
+      "roc_auc_95ci": [
+        0.7592,
+        0.7745
+      ],
+      "pr_auc": 0.5545,
+      "brier": 0.1647,
+      "log_loss": 0.5009,
+      "ece": 0.0129
+    }
+  ],
+  "leakage_ablation_delta_auc": 0.0106,
+  "multi_horizon_survival": {
+    "P(wait > 7 days)": {
+      "base_rate": 0.7666,
+      "edge_lr_auc": 0.682,
+      "browser_hgb_auc": 0.6779,
+      "blend_auc": 0.6818,
+      "blend_brier": 0.1666
+    },
+    "P(wait > 30 days)": {
+      "base_rate": 0.4973,
+      "edge_lr_auc": 0.6893,
+      "browser_hgb_auc": 0.6899,
+      "blend_auc": 0.6928,
+      "blend_brier": 0.2214
+    },
+    "P(wait >= 100 days)": {
+      "base_rate": 0.2799,
+      "edge_lr_auc": 0.7449,
+      "browser_hgb_auc": 0.7498,
+      "blend_auc": 0.7556,
+      "blend_brier": 0.1672
+    },
+    "Expected_Wait_Days_MAE": {
+      "naive_mae_days": 40.97,
+      "edge_lr_mae_days": 36.4,
+      "browser_hgb_mae_days": 36.52,
+      "blend_mae_days": 36.31
+    }
+  },
+  "conformal_uncertainty": {
+    "method": "Shortest (Minimum-Width HPD) Interval-Censored Split-Conformal Survival Window",
+    "window_80pct": {
+      "target_coverage_pct": 80.0,
+      "base_mass": 0.72,
+      "q_pad_days": -2.636,
+      "empirical_coverage_all_pct": 80.0,
+      "empirical_coverage_normal_pct": 80.29,
+      "empirical_coverage_ood_top10pct_pct": 78.0,
+      "mean_width_all_days": 67.0,
+      "fast_puppies_mean_window_days": [
+        2.7,
+        40.2
+      ],
+      "high_risk_seniors_mean_window_days": [
+        83.0,
+        116.9
+      ]
+    },
+    "window_90pct": {
+      "target_coverage_pct": 90.0,
+      "base_mass": 0.85,
+      "q_pad_days": -4.734,
+      "empirical_coverage_all_pct": 90.01,
+      "empirical_coverage_normal_pct": 90.32,
+      "empirical_coverage_ood_top10pct_pct": 87.84,
+      "mean_width_all_days": 90.6,
+      "fast_puppies_mean_window_days": [
+        4.8,
+        77.3
+      ],
+      "high_risk_seniors_mean_window_days": [
+        30.7,
+        115.0
+      ]
+    },
+    "ood_p90_threshold": 0.025,
+    "ood_stuck_rate_pct": 31.79,
+    "normal_stuck_rate_pct": 27.44
+  },
+  "slice_analysis": [
+    {
+      "slice": "Dogs (Type=1)",
+      "n": 8132,
+      "base_stuck_pct": 29.69,
+      "browser_hgb_auc": 0.7584,
+      "blend_auc": 0.7654,
+      "blend_brier": 0.1693,
+      "conformal80_cov_pct": 80.5,
+      "conformal90_cov_pct": 90.5
+    },
+    {
+      "slice": "Cats (Type=2)",
+      "n": 6861,
+      "base_stuck_pct": 25.99,
+      "browser_hgb_auc": 0.7362,
+      "blend_auc": 0.7414,
+      "blend_brier": 0.1647,
+      "conformal80_cov_pct": 79.4,
+      "conformal90_cov_pct": 89.4
+    },
+    {
+      "slice": "Solo Rescuers (1 listing)",
+      "n": 3783,
+      "base_stuck_pct": 43.67,
+      "browser_hgb_auc": 0.7132,
+      "blend_auc": 0.7204,
+      "blend_brier": 0.2233,
+      "conformal80_cov_pct": 74.5,
+      "conformal90_cov_pct": 86.5
+    },
+    {
+      "slice": "Mid Rescuers (2-19)",
+      "n": 6731,
+      "base_stuck_pct": 25.95,
+      "browser_hgb_auc": 0.7322,
+      "blend_auc": 0.7374,
+      "blend_brier": 0.1648,
+      "conformal80_cov_pct": 79.6,
+      "conformal90_cov_pct": 89.5
+    },
+    {
+      "slice": "Large Rescuers (20+)",
+      "n": 4479,
+      "base_stuck_pct": 17.82,
+      "browser_hgb_auc": 0.7965,
+      "blend_auc": 0.8021,
+      "blend_brier": 0.1233,
+      "conformal80_cov_pct": 85.2,
+      "conformal90_cov_pct": 93.7
+    },
+    {
+      "slice": "Klang Valley (Selangor+KL)",
+      "n": 12559,
+      "base_stuck_pct": 26.63,
+      "browser_hgb_auc": 0.7497,
+      "blend_auc": 0.7579,
+      "blend_brier": 0.1622,
+      "conformal80_cov_pct": 80.0,
+      "conformal90_cov_pct": 90.0
+    },
+    {
+      "slice": "Outside Klang Valley",
+      "n": 2434,
+      "base_stuck_pct": 35.05,
+      "browser_hgb_auc": 0.7358,
+      "blend_auc": 0.7304,
+      "blend_brier": 0.193,
+      "conformal80_cov_pct": 80.0,
+      "conformal90_cov_pct": 90.3
+    },
+    {
+      "slice": "Litters (Quantity > 1)",
+      "n": 3428,
+      "base_stuck_pct": 32.58,
+      "browser_hgb_auc": 0.7345,
+      "blend_auc": 0.7385,
+      "blend_brier": 0.1849,
+      "conformal80_cov_pct": 80.0,
+      "conformal90_cov_pct": 90.5
+    },
+    {
+      "slice": "OOD / Rare Listings (Top 10%)",
+      "n": 1900,
+      "base_stuck_pct": 31.79,
+      "browser_hgb_auc": 0.7536,
+      "blend_auc": 0.7634,
+      "blend_brier": 0.1742,
+      "conformal80_cov_pct": 78.0,
+      "conformal90_cov_pct": 87.8
+    }
+  ],
+  "simpson_paradox_audit": {
+    "Vaccinated": {
+      "overall_confounded": {
+        "Yes": {
+          "n": 5898,
+          "stuck_pct": 32.13,
+          "median_age_months": 7.0
+        },
+        "No": {
+          "n": 7227,
+          "stuck_pct": 23.15,
+          "median_age_months": 2.0
+        },
+        "Not sure": {
+          "n": 1868,
+          "stuck_pct": 33.67,
+          "median_age_months": 6.0
+        }
+      },
+      "age_stratified": [
+        {
+          "age_band": "0-2m (Baby)",
+          "n": 5986,
+          "Yes_n": 1187,
+          "Yes_stuck_pct": 16.51,
+          "No_n": 4265,
+          "No_stuck_pct": 15.69,
+          "Not sure_n": 534,
+          "Not sure_stuck_pct": 24.91
+        },
+        {
+          "age_band": "3-6m (Junior)",
+          "n": 4228,
+          "Yes_n": 1748,
+          "Yes_stuck_pct": 29.63,
+          "No_n": 2051,
+          "No_stuck_pct": 28.47,
+          "Not sure_n": 429,
+          "Not sure_stuck_pct": 32.4
+        },
+        {
+          "age_band": "7-12m (Young)",
+          "n": 1997,
+          "Yes_n": 1106,
+          "Yes_stuck_pct": 42.13,
+          "No_n": 521,
+          "No_stuck_pct": 44.72,
+          "Not sure_n": 370,
+          "Not sure_stuck_pct": 41.08
+        },
+        {
+          "age_band": "13-36m (Adult)",
+          "n": 1824,
+          "Yes_n": 1148,
+          "Yes_stuck_pct": 42.33,
+          "No_n": 322,
+          "No_stuck_pct": 49.07,
+          "Not sure_n": 354,
+          "Not sure_stuck_pct": 38.7
+        },
+        {
+          "age_band": "37m+ (Senior)",
+          "n": 958,
+          "Yes_n": 709,
+          "Yes_stuck_pct": 32.3,
+          "No_n": 68,
+          "No_stuck_pct": 42.65,
+          "Not sure_n": 181,
+          "Not sure_stuck_pct": 37.57
+        }
+      ]
+    },
+    "Sterilized": {
+      "overall_confounded": {
+        "Yes": {
+          "n": 3101,
+          "stuck_pct": 41.63,
+          "median_age_months": 12.0
+        },
+        "No": {
+          "n": 10077,
+          "stuck_pct": 21.4,
+          "median_age_months": 2.0
+        },
+        "Not sure": {
+          "n": 1815,
+          "stuck_pct": 41.32,
+          "median_age_months": 5.0
+        }
+      },
+      "age_stratified": [
+        {
+          "age_band": "0-2m (Baby)",
+          "n": 5986,
+          "Yes_n": 160,
+          "Yes_stuck_pct": 33.75,
+          "No_n": 5283,
+          "No_stuck_pct": 14.27,
+          "Not sure_n": 543,
+          "Not sure_stuck_pct": 34.99
+        },
+        {
+          "age_band": "3-6m (Junior)",
+          "n": 4228,
+          "Yes_n": 587,
+          "Yes_stuck_pct": 38.16,
+          "No_n": 3191,
+          "No_stuck_pct": 26.07,
+          "Not sure_n": 450,
+          "Not sure_stuck_pct": 41.11
+        },
+        {
+          "age_band": "7-12m (Young)",
+          "n": 1997,
+          "Yes_n": 901,
+          "Yes_stuck_pct": 42.51,
+          "No_n": 759,
+          "No_stuck_pct": 39.53,
+          "Not sure_n": 337,
+          "Not sure_stuck_pct": 49.85
+        },
+        {
+          "age_band": "13-36m (Adult)",
+          "n": 1824,
+          "Yes_n": 946,
+          "Yes_stuck_pct": 46.93,
+          "No_n": 568,
+          "No_stuck_pct": 34.86,
+          "Not sure_n": 310,
+          "Not sure_stuck_pct": 44.84
+        },
+        {
+          "age_band": "37m+ (Senior)",
+          "n": 958,
+          "Yes_n": 507,
+          "Yes_stuck_pct": 36.69,
+          "No_n": 276,
+          "No_stuck_pct": 26.09,
+          "Not sure_n": 175,
+          "Not sure_stuck_pct": 38.86
+        }
+      ]
+    },
+    "within_rescuer_econometrics": {
+      "pooled_all_posts": {
+        "4+ photos": {
+          "effect_pp": -7.93,
+          "ci95_pp": [
+            -9.95,
+            -5.92
+          ]
+        },
+        "Story 200+ chars": {
+          "effect_pp": -6.11,
+          "ci95_pp": [
+            -9.22,
+            -3.01
+          ]
+        },
+        "Has video": {
+          "effect_pp": -2.24,
+          "ci95_pp": [
+            -6.6,
+            2.12
+          ]
+        },
+        "Sterilized (Yes)": {
+          "effect_pp": 7.88,
+          "ci95_pp": [
+            4.53,
+            11.24
+          ]
+        }
+      },
+      "within_same_rescuer": {
+        "4+ photos": {
+          "effect_pp": -1.26,
+          "ci95_pp": [
+            -3.46,
+            0.93
+          ]
+        },
+        "Story 200+ chars": {
+          "effect_pp": -1.44,
+          "ci95_pp": [
+            -3.99,
+            1.1
+          ]
+        },
+        "Has video": {
+          "effect_pp": -0.61,
+          "ci95_pp": [
+            -4.94,
+            3.73
+          ]
+        },
+        "Sterilized (Yes)": {
+          "effect_pp": 10.31,
+          "ci95_pp": [
+            4.65,
+            15.96
+          ]
+        }
+      }
+    }
+  }
+}

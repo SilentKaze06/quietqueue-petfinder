@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QuietQueue — Support Malaysia's Overlooked Rescue Pets</title>
+  <meta name="description" content="Spot dogs and cats at risk of waiting 100+ days and guide micro-donations fairly to overlooked solo rescuers across all 14 Malaysian states.">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+  <!-- CHAPTER 1: QUIET DOCUMENTARY HERO -->
+  <section class="hero" id="top">
+    <div class="wrap">
+      <header class="site-nav">
+        <a href="#top" class="brand"><span class="brand-bar" aria-hidden="true"></span>QuietQueue</a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="#check">Daily Check</a>
+          <a href="#split">Fund Ledger</a>
+          <a href="#estimate">Wait Estimator</a>
+          <a href="#addon">PetFinder Add-On</a>
+          <a href="#give" class="nav-cta">DuitNow · RM 10</a>
+        </nav>
+      </header>
+    </div>
+
+    <div class="wrap">
+      <div class="hero-main">
+        <h1>Be the <span class="accent">voice</span> for the ones waiting in silence.</h1>
+        <p class="hero-dateline">Malaysia · 14 states · 5,595 rescuers</p>
+        <p class="hero-lead">
+          Sixty-eight percent of PetFinder.my rescuers post a single animal, and 44% of their pets wait past day 100. We score wait risk locally in the browser and route micro-funds directly to overlooked solo rescuers.
+        </p>
+        <div class="hero-actions">
+          <a href="#give" class="btn-sweep">Support a solo rescuer</a>
+          <a href="#check" class="ink-link">Try today's photo check <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="thread-wrap" aria-label="Adoption wait timeline">
+        <div class="thread-line">
+          <div class="thread-glow"></div>
+          <div class="thread-dot"></div>
+        </div>
+        <div class="thread-labels">
+          <span>Day 1 · Listed online</span>
+          <span>Day 30 · Typical wait</span>
+          <span><strong>Past day 100 · <span id="heroHighShare" class="tabular">69%</span> of the fund reaches here</strong></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 2: FULL-BLEED PHOTOGRAPHIC PAIR + LIVE ML & 5-RULE BOT SHIELD -->
+  <section class="chapter-photo-check" id="check">
+    <div class="wrap reveal">
+      <div class="check-top-bar">
+        <h2 id="pairHeading">Which dog sat past day 100?</h2>
+        <div class="check-score-rail tabular" id="pairMeta">
+          <span>Pair <strong>1 / 5</strong></span>
+          <span>You <strong>0/0</strong> · Model <strong>0/0</strong></span>
+          <span>Sponsor <strong>+RM 0.00</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="full-bleed-pair" role="group" aria-label="Compare two rescue pets">
+      <button type="button" class="pair-frame" id="pairA"></button>
+      <button type="button" class="pair-frame" id="pairB"></button>
+    </div>
+
+    <div class="check-ribbon">
+      <div class="wrap">
+        <div class="check-ribbon-inner">
+          <div class="check-copy-col">
+            <p class="check-feedback" id="checkFeedback" data-default-text="Select the animal that waited past day 100. Every human answer verified by our 5-rule bot shield unlocks RM 0.05 in CSR sponsor credit.">
+              Select the animal that waited past day 100. Every human answer verified by our 5-rule bot shield unlocks RM 0.05 in CSR sponsor credit.
+            </p>
+            <p class="check-ml-line tabular" id="checkMlLine"></p>
+          </div>
+          <div class="check-actions">
+            <button type="button" class="btn-sweep" id="nextPairBtn" style="display:none">Next pair →</button>
+            <button type="button" class="ink-link" id="shareCheckBtn">Copy today's result</button>
+            <button type="button" class="ink-link" id="resetDemoBtn">Reset preview</button>
+          </div>
+        </div>
+        <div class="share-toast" id="shareToast" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 3: ARCHIVAL PAPER FUND LEDGER -->
+  <section class="chapter-paper" id="split">
+    <div class="wrap reveal">
+      <div class="paper-intro">
+        <h2>What <span id="headingBudget" class="tabular">RM 1,000</span> looks like when listing volume stops deciding</h2>
+        <p>
+          Drag the monthly rescue pool anywhere from RM 100 to RM 100,000. Our proportional-fairness math scales without cliffs, so solo rescuers in Melaka or Sarawak keep their exact share whether the fund is small or large.
+        </p>
+      </div>
+
+      <div class="paper-controls">
+        <div class="p-ctrl">
+          <div class="p-ctrl-head">
+            <label for="budgetSlider">Monthly rescue fund</label>
+            <span class="p-ctrl-val tabular" id="budgetVal">RM 1,000</span>
+          </div>
+          <input type="range" class="hair-range" id="budgetSlider" min="100" max="100000" step="100" value="1000">
+          <div class="preset-strip">
+            <button type="button" class="preset-tab active" data-budget="1000">RM 1,000</button>
+            <button type="button" class="preset-tab" data-budget="5000">RM 5,000</button>
+            <button type="button" class="preset-tab" data-budget="10000">RM 10,000</button>
+            <button type="button" class="preset-tab" data-budget="50000">RM 50,000</button>
+          </div>
+        </div>
+
+        <div class="p-ctrl">
+          <div class="p-ctrl-head">
+            <label for="equitySlider">Lift for solo rescuers</label>
+            <span class="p-ctrl-val tabular" id="equityVal">0.60</span>
+          </div>
+          <input type="range" class="hair-range" id="equitySlider" min="0" max="1.5" step="0.05" value="0.6">
+          <p class="p-hint">Raises one-pet volunteers relative to large shelters.</p>
+        </div>
+
+        <div class="p-ctrl">
+          <div class="p-ctrl-head">
+            <label for="sharpSlider">Weight on long waits</label>
+            <span class="p-ctrl-val tabular" id="sharpVal">2.2</span>
+          </div>
+          <input type="range" class="hair-range" id="sharpSlider" min="1.0" max="3.5" step="0.1" value="2.2">
+          <p class="p-hint">Concentrates support on animals facing 100+ days.</p>
+        </div>
+      </div>
+
+      <div class="paper-ribbon-wrap">
+        <div class="paper-ribbon" aria-label="Fund share by wait risk">
+          <div class="pr-high" id="ribHigh" style="width:69%"></div>
+          <div class="pr-med" id="ribMed" style="width:29%"></div>
+          <div class="pr-low" id="ribLow" style="width:2%"></div>
+        </div>
+        <div class="paper-legend tabular">
+          <span><span class="leg-dot" style="background:var(--clay)"></span>High wait risk (40%+): <strong id="legHighPct">69.3%</strong></span>
+          <span><span class="leg-dot" style="background:#c58833"></span>Medium risk (25–39%): <strong id="legMedPct">29.0%</strong></span>
+          <span><span class="leg-dot" style="background:var(--forest)"></span>Lower risk (&lt;25%): <strong id="legLowPct">1.8%</strong></span>
+        </div>
+
+        <div class="prose-compare">
+          <p class="tabular">
+            Usual popularity funding reaches <strong id="cmpStatusQuo">24.7%</strong> truly stuck pets; splitting equally reaches <strong id="cmpUniform">39.5%</strong>; this fair split reaches <strong class="num-qq" id="cmpQuietQueue">46.8%</strong> at every fund size.
+          </p>
+          <span class="states-tag tabular">Reaching <span id="statesCount">14 / 14</span> Malaysian states</span>
+        </div>
+      </div>
+
+      <div class="ledger-bar">
+        <div class="ledger-left">
+          <select id="stateFilter" class="paper-select" aria-label="Filter by Malaysian state"></select>
+          <label class="paper-check">
+            <input type="checkbox" id="soloToggle">
+            <span>Solo rescuers only</span>
+          </label>
+        </div>
+        <div class="swap-tabs" role="group" aria-label="Compare queue order">
+          <button type="button" class="swap-tab active" id="sortQQ">QuietQueue priority</button>
+          <button type="button" class="swap-tab" id="sortUsual">Usual popularity order</button>
+        </div>
+      </div>
+
+      <ul class="archival-list" aria-label="Rescuer allocation ledger">
+        <li class="archival-row is-head">
+          <span>No.</span>
+          <span>Rescuer &amp; state (synthetic cohort)</span>
+          <span class="col-pets">Pets</span>
+          <span>100+d risk</span>
+          <span class="col-wait">Typical wait</span>
+          <span style="text-align:right">Share</span>
+        </li>
+      </ul>
+      <ul class="archival-list tabular" id="ledgerBody"></ul>
+    </div>
+  </section>
+
+  <!-- CHAPTER 4: INLINE SENTENCE WAIT ESTIMATOR (75-TREE MONOTONE HGB + SHORTEST CONFORMAL) -->
+  <section class="chapter-estimator" id="estimate">
+    <div class="wrap reveal">
+      <div class="est-top">
+        <h2>Change any detail in the sentence below to test how long a pet may wait</h2>
+        <p>Runs our 75-tree monotone survival model locally in your browser with an out-of-fold calibrated 80% conformal window.</p>
+      </div>
+
+      <form class="sentence-form" onsubmit="return false;" aria-label="Interactive pet profile sentence">
+        A
+        <span class="inline-slot"><input id="estAge" type="number" min="0" max="240" value="36" aria-label="Age in months"></span>-month
+        <span class="inline-slot"><select id="estBreed" aria-label="Primary breed"></select></span>
+        <span class="inline-slot">
+          <select id="estType" aria-label="Species">
+            <option value="1" selected>dog</option>
+            <option value="2">cat</option>
+          </select>
+        </span>
+        in
+        <span class="inline-slot"><select id="estState" aria-label="Malaysian state"></select></span>,
+        listed with
+        <span class="inline-slot"><input id="estPhotos" type="number" min="0" max="30" value="1" aria-label="Photos uploaded"></span>
+        photo(s),
+        <span class="inline-slot">
+          <select id="estHealth" aria-label="Health condition">
+            <option value="1" selected>healthy</option>
+            <option value="2">with minor injury</option>
+            <option value="3">with serious injury</option>
+          </select>
+        </span>,
+        <span class="inline-slot">
+          <select id="estVacc" aria-label="Vaccination status">
+            <option value="1">vaccinated</option>
+            <option value="2" selected>not vaccinated</option>
+            <option value="3">vaccination unknown</option>
+          </select>
+        </span>,
+        <span class="inline-slot">
+          <select id="estSter" aria-label="Sterilization status">
+            <option value="1">sterilized</option>
+            <option value="2" selected>not sterilized</option>
+            <option value="3">sterilization unknown</option>
+          </select>
+        </span>,
+        for RM <span class="inline-slot"><input id="estFee" type="number" min="0" max="2000" value="0" style="width:3.4ch" aria-label="Adoption fee in RM"></span>.
+      </form>
+
+      <div class="est-warn" id="estWarn" role="alert"></div>
+
+      <details class="extra-details">
+        <summary>Adjust coat, size, litter count, or listing story +</summary>
+        <div class="extra-grid">
+          <div class="ex-field">
+            <label for="estName">Pet name</label>
+            <input id="estName" type="text" value="Kopi" maxlength="40">
+          </div>
+          <div class="ex-field">
+            <label for="estColor">Primary coat</label>
+            <select id="estColor">
+              <option value="1">Black</option>
+              <option value="2" selected>Brown</option>
+              <option value="3">Golden</option>
+              <option value="4">Yellow / Ginger</option>
+              <option value="5">Cream</option>
+              <option value="6">Gray</option>
+              <option value="7">White</option>
+            </select>
+          </div>
+          <div class="ex-field">
+            <label for="estGender">Gender</label>
+            <select id="estGender">
+              <option value="1" selected>Male</option>
+              <option value="2">Female</option>
+              <option value="3">Mixed litter</option>
+            </select>
+          </div>
+          <div class="ex-field">
+            <label for="estSize">Adult size</label>
+            <select id="estSize">
+              <option value="1">Small</option>
+              <option value="2" selected>Medium</option>
+              <option value="3">Large</option>
+            </select>
+          </div>
+          <div class="ex-field">
+            <label for="estQty">Pets in listing</label>
+            <input id="estQty" type="number" min="1" max="20" value="1">
+          </div>
+          <div class="ex-field wide">
+            <label for="estDesc">Listing story</label>
+            <textarea id="estDesc" rows="2">Quiet adult dog rescued in Melaka, gentle with people, needs a safe yard.</textarea>
+          </div>
+        </div>
+      </details>
+
+      <div class="horizon-stage">
+        <div class="horizon-readout">
+          <p class="horizon-verdict tabular">
+            <strong id="estBigPct">71%</strong> chance of waiting past day 100
+          </p>
+          <div class="horizon-chances tabular">
+            <span>Past 7d: <strong id="hP7">92%</strong></span>
+            <span>Past 30d: <strong id="hP30">83%</strong></span>
+            <span id="estDaysLabel">~96 days · 80% window 96–117 days</span>
+          </div>
+        </div>
+
+        <div class="film-ruler" aria-label="Expected wait horizon">
+          <div class="film-band" id="horizonRange" style="left:80%;width:17%"></div>
+          <div class="film-needle" id="horizonPin" style="left:80%"></div>
+        </div>
+        <div class="film-ticks">
+          <span>Day 0</span>
+          <span>Day 7</span>
+          <span>Day 30</span>
+          <span>Day 100+</span>
+        </div>
+
+        <p class="est-drivers tabular" id="estDrivers"></p>
+        <div class="ood-banner" id="oodBox" style="display:none"></div>
+
+        <div class="horizon-footer">
+          <p class="est-tip" id="estTip"></p>
+          <div>
+            <button type="button" class="btn-sweep" id="addPoolBtn">Add pet to monthly ledger</button>
+            <div class="add-note" id="addPoolNote" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 5: PETFINDER.MY 1-LINE ADD-ON & MALAYSIAN CSR SPONSOR POOL -->
+  <section class="chapter-paper chapter-integration" id="addon">
+    <div class="wrap reveal">
+      <div class="integration-split">
+        <div class="addon-col">
+          <h2>One line on any PetFinder.my page turns puppy traffic into senior care</h2>
+          <p class="int-lead">
+            Most visitors browse popular puppies and kittens. Embedded below any listing, this zero-server add-on scores the pet in the visitor's browser and invites a micro-gift for rescuers waiting past day 100.
+          </p>
+
+          <div class="swap-tabs addon-mode-tabs" role="group" aria-label="Preview add-on mode">
+            <button type="button" class="swap-tab active" id="widgetModeCurrent">Current sentence pet</button>
+            <button type="button" class="swap-tab" id="widgetModePuppy">Popular puppy page (buddy prompt)</button>
+          </div>
+
+          <div class="widget-live-preview" id="widgetPreview" role="region" aria-label="QuietQueue PetFinder.my add-on preview"></div>
+
+          <div class="embed-code-bar">
+            <input id="embedCodeInput" class="embed-input" type="text" readonly aria-label="One-line iframe embed code">
+            <button type="button" class="ink-link on-paper" id="copyEmbedBtn">Copy 1-line code</button>
+          </div>
+        </div>
+
+        <div class="csr-col">
+          <h2>How Malaysian pet shops and vet clinics sponsor the daily check</h2>
+          <p class="int-lead">
+            Instead of passive banner ads, a local clinic or pet food brand caps a monthly CSR pool at RM 0.05 per human-verified check. Our 5-rule bot shield blocks scripted clicks before a sen is spent.
+          </p>
+
+          <div class="p-ctrl csr-slider-box">
+            <div class="p-ctrl-head">
+              <label for="csrSlider">Monthly brand or clinic CSR cap</label>
+              <span class="p-ctrl-val tabular" id="csrVal">RM 300</span>
+            </div>
+            <input type="range" class="hair-range" id="csrSlider" min="100" max="2500" step="50" value="300">
+          </div>
+
+          <dl class="csr-ledger tabular">
+            <div class="csr-row">
+              <dt>Verified human pet checks (RM 0.05 each)</dt>
+              <dd id="csrChecks">6,000 checks</dd>
+            </div>
+            <div class="csr-row">
+              <dt>Scripted &amp; under-1.5s clicks billed</dt>
+              <dd>RM 0.00 (filtered locally)</dd>
+            </div>
+            <div class="csr-row">
+              <dt>Hosting &amp; ML inference overhead</dt>
+              <dd>RM 0.00 (static edge)</dd>
+            </div>
+            <div class="csr-row is-total">
+              <dt>30-day food grants funded (at RM 60 / pet)</dt>
+              <dd id="csrPetsFunded">5.0 overlooked pets / mo</dd>
+            </div>
+          </dl>
+
+          <div class="csr-actions">
+            <button type="button" class="btn-sweep dark-fill" id="addCsrBtn">Add simulated CSR batch to fund</button>
+            <span class="csr-note tabular" id="csrConfirm" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 6: ASYMMETRIC DOCUMENTARY GIVING SPREAD -->
+  <section class="chapter-give" id="give">
+    <div class="give-visual">
+      <p class="give-quote">"Most adopters ask for puppies. Older dogs wait quietly for months."</p>
+    </div>
+
+    <div class="give-slip reveal">
+      <h2>Send a direct ringgit gift across all 14 states</h2>
+      <p class="give-slip-sub">
+        DuitNow QR carries zero fee on Malaysia's charity/micro-QR tier, whereas flat bank FPX fees eat 27% of a RM 5 gift. Simulate a contribution here to watch the monthly rescue ledger recalculate live.
+      </p>
+
+      <div class="amt-tabs tabular" role="group" aria-label="Choose gift amount">
+        <button type="button" class="amt-tab" data-amt="5">RM 5</button>
+        <button type="button" class="amt-tab active" data-amt="10">RM 10</button>
+        <button type="button" class="amt-tab" data-amt="25">RM 25</button>
+        <button type="button" class="amt-tab" data-amt="50">RM 50</button>
+      </div>
+
+      <div class="give-custom-row">
+        <label for="giftCustom">Or enter another amount (RM):</label>
+        <input id="giftCustom" type="number" min="1" max="50000" value="10" class="tabular">
+      </div>
+
+      <div class="rail-choices">
+        <label class="rail-opt">
+          <input type="radio" name="rail" value="duitnow" checked>
+          <span>DuitNow QR (RM 0.00 charity QR fee)</span>
+        </label>
+        <label class="rail-opt">
+          <input type="radio" name="rail" value="fpx">
+          <span>FPX Online Banking (RM 1.35 Billplz flat fee)</span>
+        </label>
+      </div>
+
+      <div id="fpxFeeRow" style="display:none;margin-bottom:18px;">
+        <label class="rail-opt">
+          <input type="checkbox" id="coverFeeCheck">
+          <span>Add RM 1.35 to cover the FPX fee</span>
+        </label>
+      </div>
+
+      <div class="qr-line">
+        <div class="qr-plate" id="qrPlate"></div>
+        <div>
+          <p class="give-summary" id="giveSummary"></p>
+          <p class="qr-caption">Point any phone camera at the QR code to verify the live simulated payload.</p>
+          <div class="est-warn" id="giveWarn" role="alert" style="margin:4px 0 0"></div>
+        </div>
+      </div>
+
+      <div class="give-btn-row">
+        <button type="button" class="btn-sweep" id="giveSubmit">Add simulated gift to fund</button>
+        <button type="button" class="ink-link" id="downloadReceiptBtn" style="display:none">Download audit CSV</button>
+      </div>
+      <div class="give-confirm" id="giveConfirm" role="status" aria-live="polite"></div>
+      <ul class="give-recipients tabular" id="giveRecipients" aria-label="Top recipients of this gift"></ul>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h3>Verified offline results</h3>
+          <p>
+            Trained on 14,993 historical Malaysian adoption listings with strict 5-fold group validation by rescuer (zero future-listing leakage): 0.7498 ROC-AUC for the 75-tree monotone browser model, 0.7556 for the full survival blend, and exact 80.0% / 90.0% empirical shortest-conformal coverage.
+          </p>
+          <p>
+            Proportional fairness solves in O(N) time inside the browser at RM 0 server cost, reaching all 14 states and closing 43.8% of the out-of-fold Oracle targeting gap without hard budget cliffs.
+          </p>
+        </div>
+        <div>
+          <h3>Data &amp; privacy notice</h3>
+          <p>
+            To respect Kaggle PetFinder.my rules (Rule 4b), this public demo uses 100% synthetic look-alike Malaysian rescuer profiles alongside original documentary and CC0 public-domain animal photography; zero raw competition rows are redistributed.
+          </p>
+          <p>
+            CSR sponsor credits (RM 0.05 per bot-filtered check) and DuitNow QR actions run locally as an interactive simulation. Production connects to PetFinder.my verified rescuer accounts.
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./data/bundle_payload.js"></script>
+  <script src="./data/engine.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

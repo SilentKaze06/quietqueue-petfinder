@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QuietQueue — PetFinder.my Listing Add-On</title>
+  <link rel="stylesheet" href="./fonts/fonts.css">
+  <style>
+    :root {
+      --timber: #181411;
+      --timber-deep: #241e19;
+      --ivory: #f4eee4;
+      --ivory-soft: #cfc5b7;
+      --ivory-muted: #9e9384;
+      --amber: #e29a35;
+      --amber-bright: #f2be6b;
+      --amber-ink: #16120e;
+      --sage: #8bc39f;
+      --rule: rgba(244, 238, 228, 0.18);
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      background: var(--timber);
+      color: var(--ivory);
+      font-family: var(--sans);
+      font-size: 14.5px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .sheet {
+      padding: 20px 24px 18px;
+      border-top: 2px solid var(--amber);
+      border-bottom: 1px solid var(--rule);
+      background: var(--timber);
+    }
+    .head-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-family: var(--serif);
+      font-size: 26px;
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      margin: 0;
+      color: #faf4eb;
+    }
+    .risk-tag {
+      font-size: 12.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--amber-bright);
+      white-space: nowrap;
+    }
+    .risk-tag.is-fast {
+      color: var(--sage);
+    }
+    p {
+      margin: 0 0 14px;
+      color: var(--ivory-soft);
+      max-width: 66ch;
+      font-variant-numeric: tabular-nums;
+    }
+    .bar-track {
+      position: relative;
+      height: 4px;
+      background: var(--timber-deep);
+      margin: 0 0 16px;
+    }
+    .bar-window {
+      position: absolute;
+      top: -2px;
+      height: 8px;
+      background: rgba(226, 154, 53, 0.28);
+      border-left: 2px solid var(--amber);
+      border-right: 2px solid var(--amber);
+    }
+    .bar-window.is-fast {
+      background: rgba(139, 195, 159, 0.25);
+      border-color: var(--sage);
+    }
+    .actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .gifts {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .gift-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 16px;
+      background: var(--amber);
+      color: var(--amber-ink);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      border: 1px solid var(--amber);
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .gift-btn:hover {
+      background: #faf4eb;
+      border-color: #faf4eb;
+    }
+    .gift-btn:focus-visible {
+      outline: 2px solid var(--amber-bright);
+      outline-offset: 2px;
+    }
+    .note {
+      font-size: 12px;
+      color: var(--ivory-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <div class="head-row">
+      <h1 id="wTitle">Support overlooked Malaysian rescue pets</h1>
+      <span class="risk-tag" id="wBadge"></span>
+    </div>
+    <p id="wBody"></p>
+    <div class="bar-track" aria-hidden="true">
+      <div class="bar-window" id="wBand"></div>
+    </div>
+    <div class="actions">
+      <div class="gifts" id="wButtons"></div>
+      <span class="note" id="wFoot"></span>
+    </div>
+  </div>
+  <script src="./data/bundle_payload.js"></script>
+  <script src="./data/engine.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var params = new URLSearchParams(window.location.search);
+      var lang = params.get('lang') === 'uz' ? 'uz' : 'en';
+      document.documentElement.lang = lang;
+      var targetPage = lang === 'uz' ? './index-uz.html' : './index.html';
+
+      var raw = {
+        Type: Number(params.get('Type') || 1),
+        Age: Number(params.get('Age') !== null ? params.get('Age') : 36),
+        Fee: Number(params.get('Fee') || 0),
+        Quantity: Number(params.get('Quantity') || 1),
+        PhotoAmt: Number(params.get('PhotoAmt') !== null ? params.get('PhotoAmt') : 1),
+        VideoAmt: Number(params.get('VideoAmt') || 0),
+        Name: params.get('Name') || 'Kopi',
+        Description: params.get('Description') || 'Quiet rescue pet waiting for a safe home.',
+        Breed1: Number(params.get('Breed1') || 307),
+        Breed2: 0,
+        Color1: Number(params.get('Color1') || 2),
+        Color2: 0,
+        Color3: 0,
+        Gender: Number(params.get('Gender') || 1),
+        MaturitySize: Number(params.get('MaturitySize') || 2),
+        FurLength: 1,
+        Vaccinated: Number(params.get('Vaccinated') || 2),
+        Dewormed: Number(params.get('Vaccinated') || 2),
+        Sterilized: Number(params.get('Sterilized') || 2),
+        Health: Number(params.get('Health') || 1),
+        State: Number(params.get('State') || 41324)
+      };
+
+      var model = window.__QQ_MODEL__;
+      var res = window.QuietQueueEngine.predictPet(raw, model);
+      var pct = Math.round(res.p100 * 100);
+      var lo = Math.round(res.conf80Lo);
+      var hi = Math.round(res.conf80Hi);
+      var stObj = (model.ui_options.states || []).find(function (s) { return s.id === raw.State; });
+      var stName = stObj ? stObj.name : 'Malaysia';
+      var isFast = res.p100 < 0.25;
+      var kindEn = raw.Type === 2 ? 'cats' : 'dogs';
+      var kindUz = raw.Type === 2 ? 'mushuklar' : 'itlar';
+
+      var badge = document.getElementById('wBadge');
+      var band = document.getElementById('wBand');
+      if (isFast) {
+        badge.classList.add('is-fast');
+        band.classList.add('is-fast');
+      }
+      var leftPct = Math.min(96, Math.max(0, (res.conf80Lo / 120) * 100));
+      var widthPct = Math.max(4, Math.min(100 - leftPct, ((res.conf80Hi - res.conf80Lo) / 120) * 100));
+      band.style.left = leftPct.toFixed(1) + '%';
+      band.style.width = widthPct.toFixed(1) + '%';
+
+      if (lang === 'uz') {
+        badge.textContent = pct + '% 100+ kun xavfi · ' + lo + '–' + hi + ' kun';
+        document.getElementById('wTitle').textContent = isFast
+          ? (raw.Name + ' tez uy topadi — uzoq kutayotganlarga ham ulashing')
+          : (raw.Name + ' kabi hayvonlar eng uzoq kutadi');
+        document.getElementById('wBody').textContent = isFast
+          ? (raw.Name + ' kabi yosh ' + kindUz + ' odatda ' + lo + '–' + hi + ' kunda uy topadi (atigi ' + pct + '% i 100+ kun qoladi). Shu yerning o‘zida 100+ kun kutayotgan yakka qutqaruvchilarga DuitNow QR orqali yordam bering.')
+          : (stName + ' hududidagi bunday e’lonlarning ' + pct + '% i 100 kundan ortiq kutadi (~' + Math.round(res.expDays) + ' kun, 80% oraliq ' + lo + '–' + hi + ' kun). Kichik xayriya uzoq kutayotgan qutqaruvchilarga boradi.');
+        document.getElementById('wFoot').textContent = 'QuietQueue vidjeti · Brauzerda hisoblandi (RM 0 server) · Demo to‘lov.';
+        document.getElementById('wButtons').innerHTML = [5, 10, 25].map(function (v) {
+          return '<a class="gift-btn" target="_top" href="' + targetPage + '?give=' + v + '#give">DuitNow · RM ' + v + '</a>';
+        }).join('');
+      } else {
+        badge.textContent = pct + '% 100+d risk · ' + lo + '–' + hi + 'd window';
+        document.getElementById('wTitle').textContent = isFast
+          ? (raw.Name + ' will likely find a home fast — back one who waits')
+          : ('Help bridge a long wait for ' + raw.Name + ' in ' + stName);
+        document.getElementById('wBody').textContent = isFast
+          ? ('Listings like ' + raw.Name + ' typically find homes in ' + lo + '–' + hi + ' days (only ' + pct + '% wait past day 100). While you browse, chip in via zero-fee DuitNow QR for solo rescuers caring for older ' + kindEn + ' past day 100.')
+          : ('About ' + pct + '% of ' + kindEn + ' listed like this in ' + stName + ' wait past day 100 (~' + Math.round(res.expDays) + ' days, 80% conformal window ' + lo + '–' + hi + ' days). A small gift supports the rescuers waiting longest.');
+        document.getElementById('wFoot').textContent = 'QuietQueue add-on · Scored locally in browser (RM 0 server) · Simulated demo.';
+        document.getElementById('wButtons').innerHTML = [5, 10, 25].map(function (v) {
+          return '<a class="gift-btn" target="_top" href="' + targetPage + '?give=' + v + '#give">DuitNow · RM ' + v + '</a>';
+        }).join('');
+      }
+    })();
+  </script>
+</body>
+</html>

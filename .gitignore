@@ -1,0 +1,22 @@
+# Local-only personal files & scratch builds (never deploy or push publicly)
+private-uz/
+backups/
+quietqueue-demo.zip
+quietqueue-site.zip
+video/
+site/
+src/*.py
+
+# Competition data and any file containing raw listing rows (strict Rule 4b compliance)
+data/
+demo_data/
+web/
+reports/*.csv
+reports/*.json
+reports/figures/
+reports/ml_v2/*.csv
+src/ml_v2/browser_bundle/parity_cases.json
+notebook/rescuer_pool.json
+notebook/site_data.json
+__pycache__/
+*.pyc
