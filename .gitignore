@@ -1,6 +1,8 @@
 # Local-only personal files & scratch builds (never deploy or push publicly)
 private-uz/
 backups/
+.wrangler/
+PROGRESS.md
 quietqueue-demo.zip
 quietqueue-site.zip
 video/

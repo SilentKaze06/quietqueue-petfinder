@@ -3,7 +3,8 @@
 *Leak-free discrete-time survival ML, shortest conformal wait windows, and scale-invariant fair micro-fundraising for overlooked Malaysian solo rescuers — running on static edge files at RM 0 server and AI cost.*
 
 - **Live Web App:** [https://quietqueue-demo.pages.dev](https://quietqueue-demo.pages.dev)
-- **1-Line PetFinder.my Listing Add-On:** [https://quietqueue-demo.pages.dev/widget.html](https://quietqueue-demo.pages.dev/widget.html)
+- **1-Line PetFinder.my Listing Add-On:** [https://quietqueue-demo.pages.dev/widget](https://quietqueue-demo.pages.dev/widget)
+- **Walkthrough Video (YouTube):** [https://www.youtube.com/watch?v=WDhV5T4uPxA](https://www.youtube.com/watch?v=WDhV5T4uPxA)
 - **Public Kaggle Notebook:** [https://www.kaggle.com/code/dosjannazirbayev/quietqueue-fund-the-pets-nobody-sees](https://www.kaggle.com/code/dosjannazirbayev/quietqueue-fund-the-pets-nobody-sees)
 - **Competition:** [PetFinder.my — AI Fur Good (Kaggle Hackathon)](https://www.kaggle.com/competitions/petfinder-ai-fur-good)
 
